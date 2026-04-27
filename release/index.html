@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>数字词汇生成器</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg1"></div>
+    <div class="bg-shape bg2"></div>
+
+    <main class="container">
+      <header class="hero">
+        <h1>数字词汇生成器</h1>
+        <p>输入数字，生成首字母组合并匹配更具象的中文名词；支持转化与分类收藏。</p>
+      </header>
+
+      <section class="card">
+        <h2>1. 数字生成词汇</h2>
+        <div class="row">
+          <label for="digitInput">数字串</label>
+          <input id="digitInput" placeholder="例如：03、529、847" maxlength="20" />
+          <button id="generateBtn">生成词汇</button>
+        </div>
+        <div class="row">
+          <label for="categoryFilter">分类筛选</label>
+          <select id="categoryFilter">
+            <option value="all">全部</option>
+            <option value="物品词">物品词</option>
+            <option value="地点词">地点词</option>
+            <option value="动物词">动物词</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="strictNounOnly">严格名词</label>
+          <label class="switch-wrap" for="strictNounOnly">
+            <input id="strictNounOnly" type="checkbox" />
+            <span>仅显示具象名词（过滤状态词/功能词）</span>
+          </label>
+        </div>
+        <p id="generateSummary" class="summary"></p>
+        <ul id="generateList" class="result-list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>2. 转化功能</h2>
+        <div class="row">
+          <label for="initialInput">首字母转数字</label>
+          <input id="initialInput" placeholder="例如：dn / wm / dj" />
+          <button id="convertInitialBtn">转化</button>
+        </div>
+        <p id="initialOutput" class="summary"></p>
+
+        <div class="row">
+          <label for="wordInput">词语查询转化</label>
+          <input id="wordInput" placeholder="例如：电脑、博物馆" />
+          <button id="lookupWordBtn">查询</button>
+        </div>
+        <p id="wordOutput" class="summary"></p>
+      </section>
+
+      <section class="card">
+        <h2>3. 分类存储（本地）</h2>
+        <p class="tips">点击上方结果中的“收藏”即可存入分类。数据保存在当前浏览器。</p>
+        <div id="collections"></div>
+      </section>
+
+      <footer class="site-footer">
+        <a href="./privacy.html">隐私说明</a>
+        <span>·</span>
+        <a href="./notice.html">词库来源</a>
+      </footer>
+    </main>
+
+    <script src="./ime_3char_map.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
